@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قصائد الشاعر هاني علي مجلي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1014;
+      --card: #1b1d24;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f5f5f5;
+      --muted: #9aa0a6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Tajawal', sans-serif;
+      padding: 12px;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding: 20px 12px;
+      background: linear-gradient(180deg, #1f222b 0%, var(--bg) 100%);
+      border-bottom: 2px solid var(--gold);
+      border-radius: 14px 14px 0 0;
+      margin-bottom: 16px;
+    }
+    header h1 {
+      font-family: 'Aref Ruqaa', serif;
+      color: var(--gold);
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+    header p { color: var(--muted); font-size: 0.9rem; }
+    .status-bar {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: #81c784;
+    }
+    .owner-toggle {
+      margin-top: 10px;
+      display: inline-block;
+      background: #252832;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      width: auto;
+    }
+    .owner-panel {
+      display: none;
+      background: var(--card);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      border: 1px solid var(--gold);
+    }
+    .panel-title {
+      color: var(--gold);
+      font-weight: bold;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: 1px solid #343844;
+      background: #12141a;
+      color: var(--text);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.95rem;
+    }
+    textarea {
+      height: 115px;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.2rem;
+      resize: vertical;
+    }
+    button {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      font-size: 0.95rem;
+      font-family: 'Tajawal', sans-serif;
+    }
+    .backup-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #2e323d;
+    }
+    .btn-secondary {
+      background: #282c37;
+      color: var(--text);
+      border: 1px solid #3d4352;
+      font-size: 0.85rem;
+      padding: 8px;
+    }
+    .filters {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .filter-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid #383d4b;
+      padding: 6px 13px;
+      border-radius: 20px;
+      width: auto;
+      white-space: nowrap;
+      font-size: 0.85rem;
+    }
+    .filter-btn.active {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+    }
+    .poem-card {
+      background: var(--card);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 1px solid #2a2e39;
+    }
+    .poem-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .poem-title {
+      font-family: 'Aref Ruqaa', serif;
+      color: var(--gold);
+      font-size: 1.45rem;
+    }
+    .fav-btn {
+      background: transparent;
+      border: 1px solid #3a3f4d;
+      color: var(--text);
+      width: auto;
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 0.85rem;
+    }
+    .fav-btn.active {
+      border-color: #ff5252;
+      color: #ff5252;
+      background: rgba(255, 82, 82, 0.1);
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #2a2e39;
+    }
+    .badge {
+      background: #252832;
+      color: var(--gold-light);
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+    }
+    .verses {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.35rem;
+      line-height: 2.1;
+      margin-bottom: 14px;
+    }
+    .bayt {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .shatr { flex: 1; min-width: 45%; }
+    .shatr-left { text-align: left; color: #e0e0e0; }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .card-actions button {
+      flex: 1;
+      min-width: 110px;
+      padding: 8px;
+      font-size: 0.82rem;
+    }
+    .btn-edit { background: #2c3e50; color: #fff; }
+    .btn-delete { background: #4a1c1c; color: #ff9999; }
+    .comments-box {
+      background: #14161c;
+      padding: 12px;
+      border-radius: 8px;
+      border-top: 1px solid #282c36;
+    }
+    .comments-title {
+      font-size: 0.85rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    .comment-item {
+      font-size: 0.85rem;
+      padding: 6px 0;
+      border-bottom: 1px solid #22252e;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .comment-form {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .comment-form input { margin-bottom: 0; padding: 8px; font-size: 0.85rem; }
+    .comment-form button { width: auto; padding: 8px 14px; font-size: 0.85rem; }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 999;
+      padding: 20px;
+      overflow-y: auto;
+      text-align: center;
+    }
+    .modal-content {
+      background: var(--card);
+      max-width: 500px;
+      margin: 20px auto;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+    }
+    .modal-content img {
+      width: 100%;
+      border-radius: 8px;
+      margin: 12px 0;
+      border: 1px solid #333;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>قصائد الشاعر هاني علي مجلي</h1>
+    <p>الديوان الرسمي للقصائد النبطية والزوامل والمربعات</p>
+    <div class="status-bar" id="cloudStatus">جاري الاتصال بقاعدة البيانات السحابية...</div>
+    <button class="owner-toggle" id="ownerBtn" onclick="toggleOwnerMode()">🔒 دخول الشاعر</button>
+  </header>
+
+  <div class="owner-panel" id="ownerPanel">
+    <div class="panel-title">
+      <span id="formHeaderTitle">إضافة قصيدة جديدة</span>
+      <small style="color:var(--muted)">وضع المالك مفعل</small>
+    </div>
+    <input type="hidden" id="editPoemId">
+    <input type="text" id="titleInput" placeholder="عنوان القصيدة أو المناسبة...">
+    <select id="typeInput">
+      <option value="نبطي">قصيدة نبطية</option>
+      <option value="زامل">زامل</option>
+      <option value="مربع">مربع</option>
+      <option value="غزل">غزل وشوق</option>
+    </select>
+    <textarea id="bodyInput" placeholder="اكتب الأبيات هنا... (ضع علامة = بين شطري البيت الواحد)"></textarea>
+
+    <button onclick="savePoem()" id="saveBtn">نشر في الديوان (مزامنة فورية)</button>
+    <button onclick="cancelEdit()" id="cancelEditBtn" class="btn-secondary" style="display:none; margin-top:8px;">إلغاء التعديل</button>
+
+    <div class="backup-row">
+      <button class="btn-secondary" onclick="exportBackup()">📥 نسخ احتياطي شامل</button>
+      <button class="btn-secondary" onclick="document.getElementById('importFile').click()">📤 استعادة نسخة للسحابة</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
+    </div>
+  </div>
+
+  <input type="text" id="searchInput" placeholder="🔍 ابحث في قصائد الشاعر هاني مجلي..." oninput="renderPoems()">
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="setFilter('الكل', this)">الكل</button>
+    <button class="filter-btn" onclick="setFilter('المفضلة', this)">❤️ المفضلة</button>
+    <button class="filter-btn" onclick="setFilter('نبطي', this)">نبطي</button>
+    <button class="filter-btn" onclick="setFilter('زامل', this)">زامل</button>
+    <button class="filter-btn" onclick="setFilter('مربع', this)">مربع</button>
+    <button class="filter-btn" onclick="setFilter('غزل', this)">غزل</button>
+  </div>
+
+  <div id="poemsContainer"></div>
+
+  <div class="modal" id="imgModal">
+    <div class="modal-content">
+      <h3 style="color:var(--gold)">بطاقة القصيدة جاهزة</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:4px;">اضغط ضغطة مطولة على الصورة لحفظها، أو اضغط زر التنزيل</p>
+      <img id="generatedImg" src="" alt="بطاقة القصيدة">
+      <div style="display:flex; gap:8px;">
+        <a id="downloadImgLink" download="poem-hani-majli.png" style="flex:1; text-decoration:none;">
+          <button>💾 تنزيل الصورة</button>
+        </a>
+        <button class="btn-secondary" style="flex:1;" onclick="closeModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import {
+      getFirestore, collection, doc, setDoc, updateDoc, deleteDoc,
+      onSnapshot, arrayUnion
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBSPhCrCffz3TLFT2dV8rd9Wy7NXeFGASM",
+      authDomain: "hani-diwan-e7ce8.firebaseapp.com",
+      projectId: "hani-diwan-e7ce8",
+      storageBucket: "hani-diwan-e7ce8.firebasestorage.app",
+      messagingSenderId: "675902547331",
+      appId: "1:675902547331:web:1372d1f1d04039ea9482b6",
+      measurementId: "G-6QRDN0Q4P7"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const poemsCol = collection(db, "poems");
+
+    const OWNER_PIN = "2008";
+    let isOwner = false;
+    let currentFilter = 'الكل';
+    let poems = [];
+    let localFavs = JSON.parse(localStorage.getItem('haniMajliLocalFavs')) || [];
+
+    const defaultPoem = {
+      id: "1",
+      title: 'ترحيب النشامى',
+      type: 'نبطي',
+      body: 'يا مرحبا ترحيب يعلو في سماه = عدد ما لاح بارق في خياله\nديوان شعرٍ حافظٍ معنى وصاه = يجمع جزيل القاف بأبهى جماله',
+      date: new Date().toLocaleDateString('ar-YE'),
+      createdAt: Date.now(),
+      comments: [{ user: 'زائر', text: 'صح لسانك يا أبو علي على هذه الأبيات الجزلة' }]
+    };
+
+    function saveLocalFavs() {
+      localStorage.setItem('haniMajliLocalFavs', JSON.stringify(localFavs));
+    }
+
+    onSnapshot(poemsCol, async (snapshot) => {
+      document.getElementById('cloudStatus').innerText = '● متصل مباشرة بقاعدة البيانات (مزامنة فورية)';
+      if (snapshot.empty) {
+        await setDoc(doc(poemsCol, defaultPoem.id), defaultPoem);
+        return;
+      }
+      poems = snapshot.docs.map(d => ({ ...d.data(), id: d.id }));
+      poems.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      renderPoems();
+    }, (error) => {
+      document.getElementById('cloudStatus').innerText = '⚠ تعذر الاتصال بقاعدة البيانات، تأكد من تفعيل Firestore';
+      console.error(error);
+    });
+
+    window.toggleOwnerMode = function() {
+      if (isOwner) {
+        isOwner = false;
+        document.getElementById('ownerPanel').style.display = 'none';
+        document.getElementById('ownerBtn').innerText = '🔒 دخول الشاعر';
+        renderPoems();
+      } else {
+        const pin = prompt('أدخل الرمز السري الخاص بالشاعر هاني مجلي:');
+        if (pin === OWNER_PIN) {
+          isOwner = true;
+          document.getElementById('ownerPanel').style.display = 'block';
+          document.getElementById('ownerBtn').innerText = '🔓 خروج من وضع المالك';
+          renderPoems();
+        } else if (pin !== null) {
+          alert('الرمز السري غير صحيح! هذا القسم مخصص للشاعر فقط.');
+        }
+      }
+    };
+
+    function getPoemStats(text) {
+      const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+      const count = lines.length;
+      if (count === 0) return { count: 0, rhyme: '-' };
+      const lastLine = lines[lines.length - 1].replace(/[^\u0621-\u064A]/g, '');
+      const rhymeLetter = lastLine.slice(-1) || '-';
+      return { count, rhyme: rhymeLetter };
+    }
+
+    window.savePoem = async function() {
+      if (!isOwner) return;
+      const editId = document.getElementById('editPoemId').value;
+      const title = document.getElementById('titleInput').value.trim();
+      const type = document.getElementById('typeInput').value;
+      const body = document.getElementById('bodyInput').value.trim();
+      if (!title || !body) return alert('الرجاء كتابة عنوان ونص القصيدة');
+
+      try {
+        if (editId) {
+          await updateDoc(doc(poemsCol, editId), { title, type, body });
+          window.cancelEdit();
+        } else {
+          const newId = String(Date.now());
+          await setDoc(doc(poemsCol, newId), {
+            title,
+            type,
+            body,
+            date: new Date().toLocaleDateString('ar-YE'),
+            createdAt: Date.now(),
+            comments: []
+          });
+        }
+        document.getElementById('titleInput').value = '';
+        document.getElementById('bodyInput').value = '';
+      } catch (err) {
+        alert('حدث خطأ أثناء الحفظ في السحابة، تأكد من قواعد Firestore.');
+      }
+    };
+
+    window.editPoem = function(id) {
+      const p = poems.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('editPoemId').value = p.id;
+      document.getElementById('titleInput').value = p.title;
+      document.getElementById('typeInput').value = p.type;
+      document.getElementById('bodyInput').value = p.body;
+      document.getElementById('formHeaderTitle').innerText = 'تعديل قصيدة: ' + p.title;
+      document.getElementById('saveBtn').innerText = 'حفظ التعديلات في السحابة';
+      document.getElementById('cancelEditBtn').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.cancelEdit = function() {
+      document.getElementById('editPoemId').value = '';
+      document.getElementById('titleInput').value = '';
+      document.getElementById('bodyInput').value = '';
+      document.getElementById('formHeaderTitle').innerText = 'إضافة قصيدة جديدة';
+      document.getElementById('saveBtn').innerText = 'نشر في الديوان (مزامنة فورية)';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+    };
+
+    window.toggleFav = function(id) {
+      if (localFavs.includes(id)) {
+        localFavs = localFavs.filter(x => x !== id);
+      } else {
+        localFavs.push(id);
+      }
+      saveLocalFavs();
+      renderPoems();
+    };
+
+    window.addComment = async function(id) {
+      const nameEl = document.getElementById('cName_' + id);
+      const textEl = document.getElementById('cText_' + id);
+      const user = nameEl.value.trim() || 'زائر';
+      const text = textEl.value.trim();
+      if (!text) return alert('الرجاء كتابة التعليق أولاً');
+
+      try {
+        await updateDoc(doc(poemsCol, id), {
+          comments: arrayUnion({ user, text })
+        });
+        textEl.value = '';
+      } catch (err) {
+        alert('تعذر إرسال التعليق الآن.');
+      }
+    };
+
+    window.deleteComment = async function(poemId, cIndex) {
+      if (!isOwner) return;
+      const p = poems.find(item => item.id === poemId);
+      if (!p || !Array.isArray(p.comments)) return;
+      const updated = p.comments.filter((_, idx) => idx !== cIndex);
+      await updateDoc(doc(poemsCol, poemId), { comments: updated });
+    };
+
+    window.setFilter = function(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPoems();
+    };
+
+    function formatVerses(text) {
+      return text.split('\n').map(line => {
+        if (line.includes('=')) {
+          const parts = line.split('=');
+          return `<div class="bayt"><div class="shatr">${parts[0].trim()}</div><div class="shatr shatr-left">${parts[1].trim()}</div></div>`;
+        }
+        return `<div>${line}</div>`;
+      }).join('');
+    }
+
+    window.copyPoem = function(id) {
+      const p = poems.find(item => item.id === id);
+      if (!p) return;
+      const formatted = `❖ ${p.title} (${p.type}) ❖\n\n${p.body.replace(/=/g, '   ***   ')}\n\n— الشاعر هاني علي مجلي`;
+      navigator.clipboard.writeText(formatted);
+      alert('تم نسخ القصيدة مع التوقيع!');
+    };
+
+    window.deletePoem = async function(id) {
+      if (!isOwner) return;
+      if (confirm('هل أنت متأكد من حذف هذه القصيدة نهائياً من السحابة؟')) {
+        await deleteDoc(doc(poemsCol, id));
+      }
+    };
+
+    window.exportPoemAsImage = function(id) {
+      const p = poems.find(item => item.id === id);
+      if (!p) return;
+      const lines = p.body.split('\n').filter(l => l.trim().length > 0);
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      const width = 850;
+      const height = 280 + (lines.length * 65);
+      canvas.width = width;
+      canvas.height = height;
+
+      ctx.fillStyle = '#121318';
+      ctx.fillRect(0, 0, width, height);
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(20, 20, width - 40, height - 40);
+
+      ctx.fillStyle = '#d4af37';
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 38px "Aref Ruqaa", serif';
+      ctx.fillText(p.title, width / 2, 95);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '30px "Aref Ruqaa", serif';
+      let y = 165;
+      lines.forEach(line => {
+        if (line.includes('=')) {
+          const parts = line.split('=');
+          ctx.textAlign = 'right';
+          ctx.fillText(parts[0].trim(), width - 60, y);
+          ctx.textAlign = 'left';
+          ctx.fillText(parts[1].trim(), 60, y);
+        } else {
+          ctx.textAlign = 'center';
+          ctx.fillText(line.trim(), width / 2, y);
+        }
+        y += 62;
+      });
+
+      ctx.fillStyle = '#d4af37';
+      ctx.textAlign = 'center';
+      ctx.font = '24px "Tajawal", sans-serif';
+      ctx.fillText('قصائد الشاعر هاني علي مجلي', width / 2, height - 45);
+
+      const dataUrl = canvas.toDataURL('image/png');
+      document.getElementById('generatedImg').src = dataUrl;
+      document.getElementById('downloadImgLink').href = dataUrl;
+      document.getElementById('imgModal').style.display = 'block';
+    };
+
+    window.closeModal = function() {
+      document.getElementById('imgModal').style.display = 'none';
+    };
+
+    window.exportBackup = function() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(poems));
+      const a = document.createElement('a');
+      a.href = dataStr;
+      a.download = "backup_hani_majli_poems.json";
+      a.click();
+    };
+
+    window.importBackup = function(event) {
+      const file = event.target.files[0];
+      if (!file || !isOwner) return;
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (Array.isArray(imported)) {
+            for (const item of imported) {
+              const docId = String(item.id || Date.now() + Math.random());
+              await setDoc(doc(poemsCol, docId), {
+                title: item.title || 'بدون عنوان',
+                type: item.type || 'نبطي',
+                body: item.body || '',
+                date: item.date || new Date().toLocaleDateString('ar-YE'),
+                createdAt: item.createdAt || Date.now(),
+                comments: Array.isArray(item.comments) ? item.comments : []
+              });
+            }
+            alert('تمت استعادة النسخة الاحتياطية إلى قاعدة البيانات بنجاح!');
+          }
+        } catch (err) {
+          alert('ملف النسخة الاحتياطية غير صالح.');
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    function renderPoems() {
+      const search = document.getElementById('searchInput').value.trim();
+      const container = document.getElementById('poemsContainer');
+      const filtered = poems.filter(p => {
+        const isFav = localFavs.includes(p.id);
+        const matchType = currentFilter === 'الكل'
+          || (currentFilter === 'المفضلة' && isFav)
+          || p.type === currentFilter;
+        const matchSearch = (p.title || '').includes(search) || (p.body || '').includes(search);
+        return matchType && matchSearch;
+      });
+
+      container.innerHTML = filtered.map(p => {
+        const isFav = localFavs.includes(p.id);
+        const stats = getPoemStats(p.body || '');
+        const commentsHtml = (p.comments || []).map((c, idx) => `
+          <div class="comment-item">
+            <span><strong style="color:var(--gold)">${c.user}:</strong> ${c.text}</span>
+            ${isOwner ? `<span style="color:#ff6b6b;cursor:pointer;" onclick="deleteComment('${p.id}', ${idx})">✖</span>` : ''}
+          </div>
+        `).join('');
+
+        return `
+          <div class="poem-card">
+            <div class="poem-header">
+              <span class="poem-title">${p.title}</span>
+              <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav('${p.id}')">
+                ${isFav ? '❤️ في المفضلة' : '🤍 مفضلة'}
+              </button>
+            </div>
+            <div class="meta-bar">
+              <span class="badge">${p.type}</span>
+              <span class="badge">عدد الأبيات: ${stats.count}</span>
+              <span class="badge">القافية: حرف (${stats.rhyme})</span>
+              <span class="badge">${p.date || ''}</span>
+            </div>
+            <div class="verses">${formatVerses(p.body || '')}</div>
+            <div class="card-actions">
+              <button class="btn-secondary" onclick="copyPoem('${p.id}')">📋 نسخ النص</button>
+              <button class="btn-secondary" onclick="exportPoemAsImage('${p.id}')">🖼️ حفظ كصورة</button>
+              ${isOwner ? `<button class="btn-edit" onclick="editPoem('${p.id}')">✏️ تعديل</button>` : ''}
+              ${isOwner ? `<button class="btn-delete" onclick="deletePoem('${p.id}')">🗑️ حذف</button>` : ''}
+            </div>
+            <div class="comments-box">
+              <div class="comments-title">💬 التعليقات (${(p.comments || []).length})</div>
+              ${commentsHtml || '<div style="font-size:0.8rem;color:var(--muted)">لا توجد تعليقات بعد، كن أول المعلقين!</div>'}
+              <div class="comment-form">
+                <input type="text" id="cName_${p.id}" placeholder="اسمك..." style="flex:1">
+                <input type="text" id="cText_${p.id}" placeholder="اكتب تعليقك..." style="flex:2">
+                <button onclick="addComment('${p.id}')">إرسال</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قصائد الشاعر هاني علي مجلي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1014;
+      --card: #1b1d24;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f5f5f5;
+      --muted: #9aa0a6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Tajawal', sans-serif;
+      padding: 12px;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding: 20px 12px;
+      background: linear-gradient(180deg, #1f222b 0%, var(--bg) 100%);
+      border-bottom: 2px solid var(--gold);
+      border-radius: 14px 14px 0 0;
+      margin-bottom: 16px;
+    }
+    header h1 {
+      font-family: 'Aref Ruqaa', serif;
+      color: var(--gold);
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+    header p { color: var(--muted); font-size: 0.9rem; }
+    .status-bar {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: #81c784;
+    }
+    .owner-toggle {
+      margin-top: 10px;
+      display: inline-block;
+      background: #252832;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      width: auto;
+    }
+    .owner-panel {
+      display: none;
+      background: var(--card);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      border: 1px solid var(--gold);
+    }
+    .panel-title {
+      color: var(--gold);
+      font-weight: bold;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: 1px solid #343844;
+      background: #12141a;
+      color: var(--text);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.95rem;
+    }
+    textarea {
+      height: 115px;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.2rem;
+      resize: vertical;
+    }
+    button {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      font-size: 0.95rem;
+      font-family: 'Tajawal', sans-serif;
+    }
+    .backup-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #2e323d;
+    }
+    .btn-secondary {
+      background: #282c37;
+      color: var(--text);
+      border: 1px solid #3d4352;
+      font-size: 0.85rem;
+      padding: 8px;
+    }
+    .filters {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .filter-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid #383d4b;
+      padding: 6px 13px;
+      border-radius: 20px;
+      width: auto;
+      white-space: nowrap;
+      font-size: 0.85rem;
+    }
+    .filter-btn.active {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+    }
+    .poem-card {
+      background: var(--card);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 1px solid #2a2e39;
+    }
+    .poem-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .poem-title {
+      font-family: 'Aref Ruqaa', serif;
+      color: var(--gold);
+      font-size: 1.45rem;
+    }
+    .fav-btn {
+      background: transparent;
+      border: 1px solid #3a3f4d;
+      color: var(--text);
+      width: auto;
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 0.85rem;
+    }
+    .fav-btn.active {
+      border-color: #ff5252;
+      color: #ff5252;
+      background: rgba(255, 82, 82, 0.1);
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #2a2e39;
+    }
+    .badge {
+      background: #252832;
+      color: var(--gold-light);
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+    }
+    .verses {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.35rem;
+      line-height: 2.1;
+      margin-bottom: 14px;
+    }
+    .bayt {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .shatr { flex: 1; min-width: 45%; }
+    .shatr-left { text-align: left; color: #e0e0e0; }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .card-actions button {
+      flex: 1;
+      min-width: 110px;
+      padding: 8px;
+      font-size: 0.82rem;
+    }
+    .btn-edit { background: #2c3e50; color: #fff; }
+    .btn-delete { background: #4a1c1c; color: #ff9999; }
+    .comments-box {
+      background: #14161c;
+      padding: 12px;
+      border-radius: 8px;
+      border-top: 1px solid #282c36;
+    }
+    .comments-title {
+      font-size: 0.85rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    .comment-item {
+      font-size: 0.85rem;
+      padding: 6px 0;
+      border-bottom: 1px solid #22252e;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .comment-form {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .comment-form input { margin-bottom: 0; padding: 8px; font-size: 0.85rem; }
+    .comment-form button { width: auto; padding: 8px 14px; font-size: 0.85rem; }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 999;
+      padding: 20px;
+      overflow-y: auto;
+      text-align: center;
+    }
+    .modal-content {
+      background: var(--card);
+      max-width: 500px;
+      margin: 20px auto;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+    }
+    .modal-content img {
+      width: 100%;
+      border-radius: 8px;
+      margin: 12px 0;
+      border: 1px solid #333;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>قصائد الشاعر هاني علي مجلي</h1>
+    <p>الديوان الرسمي للقصائد النبطية والزوامل والمربعات</p>
+    <div class="status-bar" id="cloudStatus">جاري الاتصال بقاعدة البيانات السحابية...</div>
+    <button class="owner-toggle" id="ownerBtn" onclick="toggleOwnerMode()">🔒 دخول الشاعر</button>
+  </header>
+
+  <div class="owner-panel" id="ownerPanel">
+    <div class="panel-title">
+      <span id="formHeaderTitle">إضافة قصيدة جديدة</span>
+      <small style="color:var(--muted)">وضع المالك مفعل</small>
+    </div>
+    <input type="hidden" id="editPoemId">
+    <input type="text" id="titleInput" placeholder="عنوان القصيدة أو المناسبة...">
+    <select id="typeInput">
+      <option value="نبطي">قصيدة نبطية</option>
+      <option value="زامل">زامل</option>
+      <option value="مربع">مربع</option>
+      <option value="غزل">غزل وشوق</option>
+    </select>
+    <textarea id="bodyInput" placeholder="اكتب الأبيات هنا... (ضع علامة = بين شطري البيت الواحد)"></textarea>
+
+    <button onclick="savePoem()" id="saveBtn">نشر في الديوان (مزامنة فورية)</button>
+    <button onclick="cancelEdit()" id="cancelEditBtn" class="btn-secondary" style="display:none; margin-top:8px;">إلغاء التعديل</button>
+
+    <div class="backup-row">
+      <button class="btn-secondary" onclick="exportBackup()">📥 نسخ احتياطي شامل</button>
+      <button class="btn-secondary" onclick="document.getElementById('importFile').click()">📤 استعادة نسخة للسحابة</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
+    </div>
+  </div>
+
+  <input type="text" id="searchInput" placeholder="🔍 ابحث في قصائد الشاعر هاني مجلي..." oninput="renderPoems()">
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="setFilter('الكل', this)">الكل</button>
+    <button class="filter-btn" onclick="setFilter('المفضلة', this)">❤️ المفضلة</button>
+    <button class="filter-btn" onclick="setFilter('نبطي', this)">نبطي</button>
+    <button class="filter-btn" onclick="setFilter('زامل', this)">زامل</button>
+    <button class="filter-btn" onclick="setFilter('مربع', this)">مربع</button>
+    <button class="filter-btn" onclick="setFilter('غزل', this)">غزل</button>
+  </div>
+
+  <div id="poemsContainer"></div>
+
+  <div class="modal" id="imgModal">
+    <div class="modal-content">
+      <h3 style="color:var(--gold)">بطاقة القصيدة جاهزة</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:4px;">اضغط ضغطة مطولة على الصورة لحفظها، أو اضغط زر التنزيل</p>
+      <img id="generatedImg" src="" alt="بطاقة القصيدة">
+      <div style="display:flex; gap:8px;">
+        <a id="downloadImgLink" download="poem-hani-majli.png" style="flex:1; text-decoration:none;">
+          <button>💾 تنزيل الصورة</button>
+        </a>
+        <button class="btn-secondary" style="flex:1;" onclick="closeModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import {
+      getFirestore, collection, doc, setDoc, updateDoc, deleteDoc,
+      onSnapshot, arrayUnion
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBSPhCrCffz3TLFT2dV8rd9Wy7NXeFGASM",
+      authDomain: "hani-diwan-e7ce8.firebaseapp.com",
+      projectId: "hani-diwan-e7ce8",
+      storageBucket: "hani-diwan-e7ce8.firebasestorage.app",
+      messagingSenderId: "675902547331",
+      appId: "1:675902547331:web:1372d1f1d04039ea9482b6",
+      measurementId: "G-6QRDN0Q4P7"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const poemsCol = collection(db, "poems");
+
+    const OWNER_PIN = "2008";
+    let isOwner = false;
+    let currentFilter = 'الكل';
+    let poems = [];
+    let localFavs = JSON.parse(localStorage.getItem('haniMajliLocalFavs')) || [];
+
+    const defaultPoem = {
+      id: "1",
+      title: 'ترحيب النشامى',
+      type: 'نبطي',
+      body: 'يا مرحبا ترحيب يعلو في سماه = عدد ما لاح بارق في خياله\nديوان شعرٍ حافظٍ معنى وصاه = يجمع جزيل القاف بأبهى جماله',
+      date: new Date().toLocaleDateString('ar-YE'),
+      createdAt: Date.now(),
+      comments: [{ user: 'زائر', text: 'صح لسانك يا أبو علي على هذه الأبيات الجزلة' }]
+    };
+
+    function saveLocalFavs() {
+      localStorage.setItem('haniMajliLocalFavs', JSON.stringify(localFavs));
+    }
+
+    onSnapshot(poemsCol, async (snapshot) => {
+      document.getElementById('cloudStatus').innerText = '● متصل مباشرة بقاعدة البيانات (مزامنة فورية)';
+      if (snapshot.empty) {
+        await setDoc(doc(poemsCol, defaultPoem.id), defaultPoem);
+        return;
+      }
+      poems = snapshot.docs.map(d => ({ ...d.data(), id: d.id }));
+      poems.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      renderPoems();
+    }, (error) => {
+      document.getElementById('cloudStatus').innerText = '⚠ تعذر الاتصال بقاعدة البيانات، تأكد من تفعيل Firestore';
+      console.error(error);
+    });
+
+    window.toggleOwnerMode = function() {
+      if (isOwner) {
+        isOwner = false;
+        document.getElementById('ownerPanel').style.display = 'none';
+        document.getElementById('ownerBtn').innerText = '🔒 دخول الشاعر';
+        renderPoems();
+      } else {
+        const pin = prompt('أدخل الرمز السري الخاص بالشاعر هاني مجلي:');
+        if (pin === OWNER_PIN) {
+          isOwner = true;
+          document.getElementById('ownerPanel').style.display = 'block';
+          document.getElementById('ownerBtn').innerText = '🔓 خروج من وضع المالك';
+          renderPoems();
+        } else if (pin !== null) {
+          alert('الرمز السري غير صحيح! هذا القسم مخصص للشاعر فقط.');
+        }
+      }
+    };
+
+    function getPoemStats(text) {
+      const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+      const count = lines.length;
+      if (count === 0) return { count: 0, rhyme: '-' };
+      const lastLine = lines[lines.length - 1].replace(/[^\u0621-\u064A]/g, '');
+      const rhymeLetter = lastLine.slice(-1) || '-';
+      return { count, rhyme: rhymeLetter };
+    }
+
+    window.savePoem = async function() {
+      if (!isOwner) return;
+      const editId = document.getElementById('editPoemId').value;
+      const title = document.getElementById('titleInput').value.trim();
+      const type = document.getElementById('typeInput').value;
+      const body = document.getElementById('bodyInput').value.trim();
+      if (!title || !body) return alert('الرجاء كتابة عنوان ونص القصيدة');
+
+      try {
+        if (editId) {
+          await updateDoc(doc(poemsCol, editId), { title, type, body });
+          window.cancelEdit();
+        } else {
+          const newId = String(Date.now());
+          await setDoc(doc(poemsCol, newId), {
+            title,
+            type,
+            body,
+            date: new Date().toLocaleDateString('ar-YE'),
+            createdAt: Date.now(),
+            comments: []
+          });
+        }
+        document.getElementById('titleInput').value = '';
+        document.getElementById('bodyInput').value = '';
+      } catch (err) {
+        alert('حدث خطأ أثناء الحفظ في السحابة، تأكد من قواعد Firestore.');
+      }
+    };
+
+    window.editPoem = function(id) {
+      const p = poems.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('editPoemId').value = p.id;
+      document.getElementById('titleInput').value = p.title;
+      document.getElementById('typeInput').value = p.type;
+      document.getElementById('bodyInput').value = p.body;
+      document.getElementById('formHeaderTitle').innerText = 'تعديل قصيدة: ' + p.title;
+      document.getElementById('saveBtn').innerText = 'حفظ التعديلات في السحابة';
+      document.getElementById('cancelEditBtn').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.cancelEdit = function() {
+      document.getElementById('editPoemId').value = '';
+      document.getElementById('titleInput').value = '';
+      document.getElementById('bodyInput').value = '';
+      document.getElementById('formHeaderTitle').innerText = 'إضافة قصيدة جديدة';
+      document.getElementById('saveBtn').innerText = 'نشر في الديوان (مزامنة فورية)';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+    };
+
+    window.toggleFav = function(id) {
+      if (localFavs.includes(id)) {
+        localFavs = localFavs.filter(x => x !== id);
+      } else {
+        localFavs.push(id);
+      }
+      saveLocalFavs();
+      renderPoems();
+    };
+
+    window.addComment = async function(id) {
+      const nameEl = document.getElementById('cName_' + id);
+      const textEl = document.getElementById('cText_' + id);
+      const user = nameEl.value.trim() || 'زائر';
+      const text = textEl.value.trim();
+      if (!text) return alert('الرجاء كتابة التعليق أولاً');
+
+      try {
+        await updateDoc(doc(poemsCol, id), {
+          comments: arrayUnion({ user, text })
+        });
+        textEl.value = '';
+      } catch (err) {
+        alert('تعذر إرسال التعليق الآن.');
+      }
+    };
+
+    window.deleteComment = async function(poemId, cIndex) {
+      if (!isOwner) return;
+      const p = poems.find(item => item.id === poemId);
+      if (!p || !Array.isArray(p.comments)) return;
+      const updated = p.comments.filter((_, idx) => idx !== cIndex);
+      await updateDoc(doc(poemsCol, poemId), { comments: updated });
+    };
+
+    window.setFilter = function(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPoems();
+    };
+
+    function formatVerses(text) {
+      return text.split('\n').map(line => {
+        if (line.includes('=')) {
+          const parts = line.split('=');
+          return `<div class="bayt"><div class="shatr">${parts[0].trim()}</div><div class="shatr shatr-left">${parts[1].trim()}</div></div>`;
+        }
+        return `<div>${line}</div>`;
+      }).join('');
+    }
+
+    window.copyPoem = function(id) {
+      const p = poems.find(item => item.id === id);
+      if (!p) return;
+      const formatted = `❖ ${p.title} (${p.type}) ❖\n\n${p.body.replace(/=/g, '   ***   ')}\n\n— الشاعر هاني علي مجلي`;
+      navigator.clipboard.writeText(formatted);
+      alert('تم نسخ القصيدة مع التوقيع!');
+    };
+
+    window.deletePoem = async function(id) {
+      if (!isOwner) return;
+      if (confirm('هل أنت متأكد من حذف هذه القصيدة نهائياً من السحابة؟')) {
+        await deleteDoc(doc(poemsCol, id));
+      }
+    };
+
+    window.exportPoemAsImage = function(id) {
+      const p = poems.find(item => item.id === id);
+      if (!p) return;
+      const lines = p.body.split('\n').filter(l => l.trim().length > 0);
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      const width = 850;
+      const height = 280 + (lines.length * 65);
+      canvas.width = width;
+      canvas.height = height;
+
+      ctx.fillStyle = '#121318';
+      ctx.fillRect(0, 0, width, height);
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(20, 20, width - 40, height - 40);
+
+      ctx.fillStyle = '#d4af37';
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 38px "Aref Ruqaa", serif';
+      ctx.fillText(p.title, width / 2, 95);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '30px "Aref Ruqaa", serif';
+      let y = 165;
+      lines.forEach(line => {
+        if (line.includes('=')) {
+          const parts = line.split('=');
+          ctx.textAlign = 'right';
+          ctx.fillText(parts[0].trim(), width - 60, y);
+          ctx.textAlign = 'left';
+          ctx.fillText(parts[1].trim(), 60, y);
+        } else {
+          ctx.textAlign = 'center';
+          ctx.fillText(line.trim(), width / 2, y);
+        }
+        y += 62;
+      });
+
+      ctx.fillStyle = '#d4af37';
+      ctx.textAlign = 'center';
+      ctx.font = '24px "Tajawal", sans-serif';
+      ctx.fillText('قصائد الشاعر هاني علي مجلي', width / 2, height - 45);
+
+      const dataUrl = canvas.toDataURL('image/png');
+      document.getElementById('generatedImg').src = dataUrl;
+      document.getElementById('downloadImgLink').href = dataUrl;
+      document.getElementById('imgModal').style.display = 'block';
+    };
+
+    window.closeModal = function() {
+      document.getElementById('imgModal').style.display = 'none';
+    };
+
+    window.exportBackup = function() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(poems));
+      const a = document.createElement('a');
+      a.href = dataStr;
+      a.download = "backup_hani_majli_poems.json";
+      a.click();
+    };
+
+    window.importBackup = function(event) {
+      const file = event.target.files[0];
+      if (!file || !isOwner) return;
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (Array.isArray(imported)) {
+            for (const item of imported) {
+              const docId = String(item.id || Date.now() + Math.random());
+              await setDoc(doc(poemsCol, docId), {
+                title: item.title || 'بدون عنوان',
+                type: item.type || 'نبطي',
+                body: item.body || '',
+                date: item.date || new Date().toLocaleDateString('ar-YE'),
+                createdAt: item.createdAt || Date.now(),
+                comments: Array.isArray(item.comments) ? item.comments : []
+              });
+            }
+            alert('تمت استعادة النسخة الاحتياطية إلى قاعدة البيانات بنجاح!');
+          }
+        } catch (err) {
+          alert('ملف النسخة الاحتياطية غير صالح.');
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    function renderPoems() {
+      const search = document.getElementById('searchInput').value.trim();
+      const container = document.getElementById('poemsContainer');
+      const filtered = poems.filter(p => {
+        const isFav = localFavs.includes(p.id);
+        const matchType = currentFilter === 'الكل'
+          || (currentFilter === 'المفضلة' && isFav)
+          || p.type === currentFilter;
+        const matchSearch = (p.title || '').includes(search) || (p.body || '').includes(search);
+        return matchType && matchSearch;
+      });
+
+      container.innerHTML = filtered.map(p => {
+        const isFav = localFavs.includes(p.id);
+        const stats = getPoemStats(p.body || '');
+        const commentsHtml = (p.comments || []).map((c, idx) => `
+          <div class="comment-item">
+            <span><strong style="color:var(--gold)">${c.user}:</strong> ${c.text}</span>
+            ${isOwner ? `<span style="color:#ff6b6b;cursor:pointer;" onclick="deleteComment('${p.id}', ${idx})">✖</span>` : ''}
+          </div>
+        `).join('');
+
+        return `
+          <div class="poem-card">
+            <div class="poem-header">
+              <span class="poem-title">${p.title}</span>
+              <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav('${p.id}')">
+                ${isFav ? '❤️ في المفضلة' : '🤍 مفضلة'}
+              </button>
+            </div>
+            <div class="meta-bar">
+              <span class="badge">${p.type}</span>
+              <span class="badge">عدد الأبيات: ${stats.count}</span>
+              <span class="badge">القافية: حرف (${stats.rhyme})</span>
+              <span class="badge">${p.date || ''}</span>
+            </div>
+            <div class="verses">${formatVerses(p.body || '')}</div>
+            <div class="card-actions">
+              <button class="btn-secondary" onclick="copyPoem('${p.id}')">📋 نسخ النص</button>
+              <button class="btn-secondary" onclick="exportPoemAsImage('${p.id}')">🖼️ حفظ كصورة</button>
+              ${isOwner ? `<button class="btn-edit" onclick="editPoem('${p.id}')">✏️ تعديل</button>` : ''}
+              ${isOwner ? `<button class="btn-delete" onclick="deletePoem('${p.id}')">🗑️ حذف</button>` : ''}
+            </div>
+            <div class="comments-box">
+              <div class="comments-title">💬 التعليقات (${(p.comments || []).length})</div>
+              ${commentsHtml || '<div style="font-size:0.8rem;color:var(--muted)">لا توجد تعليقات بعد، كن أول المعلقين!</div>'}
+              <div class="comment-form">
+                <input type="text" id="cName_${p.id}" placeholder="اسمك..." style="flex:1">
+                <input type="text" id="cText_${p.id}" placeholder="اكتب تعليقك..." style="flex:2">
+                <button onclick="addComment('${p.id}')">إرسال</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>
